@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Atlanta Ops V161 (built 12/7/2026 9:52 AM) - upload together with atl-1.js ... atl-10.js from the same build -->
+<!-- Atlanta Ops V163 (built 12/7/2026 5:17 PM) - upload together with atl-1.js ... atl-10.js from the same build -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -2050,6 +2050,11 @@ dialog.mhe-ckl { width: min(720px, calc(100vw - 32px)); }
 .upl-banner > div { flex: 1 1 320px; } .upl-banner .upl-ic { font-size: 18px; }
 .wu-table td { vertical-align: top; } .wu-cell small { display: block; margin-top: 3px; color: var(--ink-2); font-size: 12px; } .wu-cell a { text-decoration: none; }
 .wu-none { margin-top: 5px; }
+.wu-trucks { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line, #d5dbe4); border-radius: 8px; background: var(--panel-2, rgba(127,127,127,.04)); }
+.wu-trucks h3 { margin: 0 0 4px; font-size: 14px; } .wu-trucks p { margin: 0 0 8px; }
+.wu-twk + .wu-twk { margin-top: 10px; } .wu-twk ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.wu-truck { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 5px 0; border-top: 1px dashed var(--line, #d5dbe4); }
+.wu-tname { font-weight: 600; min-width: 240px; flex: 1 1 240px; } .wu-q { font-size: 12.5px; }
 .wu-acts { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; } .wu-hist { flex: 1 1 100%; } .wu-hist summary { cursor: pointer; font-weight: 700; }
 .wu-h.good { color: var(--good); } .wu-h.warn { color: var(--warn); font-weight: 700; } .wu-h.bad { color: var(--bad); font-weight: 700; } .wu-h.neutral { color: var(--ink-2); }.cc-uploads { scroll-margin-top: calc(var(--tabbar-h, 64px) + 12px); }
 
@@ -2153,19 +2158,19 @@ dialog.mhe-ckl { width: min(720px, calc(100vw - 32px)); }
 
 <script>{ const d = document.createElement('div'); d.className = 'brand-logo'; document.body.append(d);
   const u = (getComputedStyle(d).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1]; d.remove(); if (u) document.getElementById('atl-icon').href = u; }</script>
-<script src="atl-1.js?v=V161-202612070952"></script>
-<script src="atl-2.js?v=V161-202612070952"></script>
-<script src="atl-3.js?v=V161-202612070952"></script>
-<script src="atl-4.js?v=V161-202612070952"></script>
-<script src="atl-5.js?v=V161-202612070952"></script>
-<script src="atl-6.js?v=V161-202612070952"></script>
-<script src="atl-7.js?v=V161-202612070952"></script>
-<script src="atl-8.js?v=V161-202612070952"></script>
-<script src="atl-9.js?v=V161-202612070952"></script>
-<script src="atl-10.js?v=V161-202612070952"></script>
-<script>window.APP_VERSION = { v: 'V161', built: '2026-12-07 09:52' };
+<script src="atl-1.js?v=V163-202612071717"></script>
+<script src="atl-2.js?v=V163-202612071717"></script>
+<script src="atl-3.js?v=V163-202612071717"></script>
+<script src="atl-4.js?v=V163-202612071717"></script>
+<script src="atl-5.js?v=V163-202612071717"></script>
+<script src="atl-6.js?v=V163-202612071717"></script>
+<script src="atl-7.js?v=V163-202612071717"></script>
+<script src="atl-8.js?v=V163-202612071717"></script>
+<script src="atl-9.js?v=V163-202612071717"></script>
+<script src="atl-10.js?v=V163-202612071717"></script>
+<script>window.APP_VERSION = { v: 'V163', built: '2026-12-07 17:17' };
 const ATL_PARTS = [['@atl/access.js', 1], ['@atl/app.js', 1], ['@atl/billing.js', 1], ['@atl/calc.js', 1], ['@atl/config.js', 1], ['@atl/electrolit.js', 1], ['@atl/elxsplit.js', 1], ['@atl/forms/archive.js', 1], ['@atl/forms/calloff.js', 1], ['@atl/forms/calloff-template.js', 1], ['@atl/forms/docx.js', 1], ['@atl/forms/elxreport.js', 1], ['@atl/forms/email.js', 1], ['@atl/forms/incident.js', 1], ['@atl/forms/kpireport.js', 1], ['@atl/forms/library.js', 2], ['@atl/forms/otifemail.js', 1], ['@atl/forms/policies.js', 1], ['@atl/forms/sopmatch.js', 1], ['@atl/forms/sops.js', 1], ['@atl/forms/writeup.js', 1], ['@atl/forms/writeup-template.js', 1], ['@atl/forms/wrreport.js', 1], ['@atl/gemba.js', 1], ['@atl/goaudits.js', 1], ['@atl/hrpdf.js', 1], ['@atl/inmode.js', 1], ['@atl/intake.js', 1], ['@atl/laborhist.js', 1], ['@atl/libdocs.js', 1], ['@atl/loadhistory.js', 1], ['@atl/locate.js', 1], ['@atl/mhe.js', 1], ['@atl/mhedocs.js', 1], ['@atl/mheinsp.js', 1], ['@atl/mheinvoice.js', 1], ['@atl/opmoves.js', 1], ['@atl/railnotify.js', 1], ['@atl/schema.js', 1], ['@atl/sites.js', 1], ['@atl/store.js', 1], ['@atl/throughput.js', 1], ['@atl/training.js', 1], ['@atl/training/docx.js', 1], ['@atl/training/program.js', 4], ['@atl/trainscan.js', 1], ['@atl/trucks.js', 1], ['@atl/ui.js', 1], ['@atl/uploads.js', 1], ['@atl/util.js', 1], ['@atl/views/archive.js', 1], ['@atl/views/command.js', 1], ['@atl/views/customers.js', 1], ['@atl/views/dashboard.js', 1], ['@atl/views/docs.js', 1], ['@atl/views/electrolit.js', 1], ['@atl/views/empids.js', 1], ['@atl/views/gembaui.js', 1], ['@atl/views/importer.js', 1], ['@atl/views/inmodeview.js', 1], ['@atl/views/labordups.js', 1], ['@atl/views/logs.js', 1], ['@atl/views/mhe.js', 1], ['@atl/views/mhechecklist.js', 1], ['@atl/views/mheforms.js', 1], ['@atl/views/mheinspui.js', 1], ['@atl/views/mhereports.js', 1], ['@atl/views/mheunit.js', 1], ['@atl/views/monthly.js', 1], ['@atl/views/photodrop.js', 1], ['@atl/views/quality.js', 1], ['@atl/views/rail.js', 1], ['@atl/views/records.js', 1], ['@atl/views/safety.js', 1], ['@atl/views/scorecards.js', 1], ['@atl/views/settings.js', 1], ['@atl/views/training.js', 1], ['@atl/views/trainscanui.js', 1], ['@atl/views/trucksection.js', 1], ['@atl/views/uploadsui.js', 1], ['@atl/views/weekly.js', 1], ['@atl/views/westrock.js', 1], ['@atl/views/writeup.js', 1], ['@atl/westrock.js', 1]];
-const ATL_BUILD = 'V161 2026-12-07 09:52', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js'];</script>
+const ATL_BUILD = 'V163 2026-12-07 17:17', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js'];</script>
 <script>
   // Loader: the atl-N.js files above put each module's source in ATL_SRC; turn them into an import map, then start.
   const parts = {};
