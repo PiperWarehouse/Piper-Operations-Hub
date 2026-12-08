@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Atlanta Ops V163 (built 12/7/2026 5:17 PM) - upload together with atl-1.js ... atl-10.js from the same build -->
+<!-- Atlanta Ops V170 (built 12/8/2026 12:45 PM) - upload together with atl-1.js ... atl-10.js from the same build -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -2149,6 +2149,41 @@ dialog.mhe-ckl { width: min(720px, calc(100vw - 32px)); }
 .pd-x { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(20, 26, 36, .7); color: #fff; font-size: 12px; line-height: 22px; cursor: pointer; padding: 0; }
 .pd-x:hover { background: var(--xl-red); }.pd-drop b, .pd-drop span, .pd-thumb figcaption { text-transform: none; letter-spacing: normal; }
 .pd-drop b { font-size: 14px; color: var(--xl-ink); } .pd-drop span { font-size: 12px; font-weight: 400; color: var(--xl-ink2); }
+
+/* Operator Moves log: moves by operator */
+.op-by { margin-top: 14px; }
+.op-by-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.op-by-head .xl-trio-title { margin: 0; }
+.op-by .xl-otif td.lbl a { color: var(--xl-ink); font-weight: 600; text-decoration: none; }
+.op-by .xl-otif td.lbl a:hover { color: var(--xl-red); text-decoration: underline; }
+
+/* Dashboard ▸ Operator Moves: week picker */
+.xl-op-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.xl-op-head .xl-trio-title { margin-bottom: 6px; }
+.xl-op-week { font-size: 12.5px; color: var(--xl-ink2); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.xl-op-week select { font-size: 12.5px; padding: 3px 6px; }
+tr.xl-op-wk { cursor: pointer; }
+tr.xl-op-wk.on td { background: #fff3ef !important; font-weight: 700; }
+
+/* SOP / Documents — document drop (new documents, or a new version that replaces one) */
+.dd-drop { padding: 16px 18px; margin-bottom: 14px; }
+.lib-read.dd-over { outline: 3px dashed var(--xl-red); outline-offset: 4px; }
+.dd-modal .dd-rows { display: flex; flex-direction: column; gap: 12px; max-height: 62vh; overflow: auto; padding: 2px; }
+.dd-row { border: 1px solid #d8dee8; border-radius: 8px; padding: 10px 14px 12px; margin: 0; }
+.dd-row legend { padding: 0 6px; font-size: 14px; }
+.dd-acts { display: flex; gap: 18px; flex-wrap: wrap; margin: 2px 0 8px; font-size: 13.5px; }
+.dd-acts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.dd-row .field { margin-bottom: 8px; }
+.dd-row .field[hidden] { display: none; }
+.dd-row select, .dd-row input[type=text], .dd-row input:not([type]) { width: 100%; }
+.dd-two { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.dd-sug { color: #a15c00; font-style: normal; font-weight: 600; margin-left: 6px; text-transform: none; }
+.lib-docx { background: #eef1f5; border-radius: 8px; padding: 12px 8px; overflow: auto; max-height: 78vh; }
+
+/* SOP / Documents — folder heading with New folder / New sub-folder */
+.lib-fhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.lib-fhead h2 { margin: 0; }
+.lib-fhead .sp { flex: 1; }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 </head>
@@ -2158,19 +2193,19 @@ dialog.mhe-ckl { width: min(720px, calc(100vw - 32px)); }
 
 <script>{ const d = document.createElement('div'); d.className = 'brand-logo'; document.body.append(d);
   const u = (getComputedStyle(d).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1]; d.remove(); if (u) document.getElementById('atl-icon').href = u; }</script>
-<script src="atl-1.js?v=V163-202612071717"></script>
-<script src="atl-2.js?v=V163-202612071717"></script>
-<script src="atl-3.js?v=V163-202612071717"></script>
-<script src="atl-4.js?v=V163-202612071717"></script>
-<script src="atl-5.js?v=V163-202612071717"></script>
-<script src="atl-6.js?v=V163-202612071717"></script>
-<script src="atl-7.js?v=V163-202612071717"></script>
-<script src="atl-8.js?v=V163-202612071717"></script>
-<script src="atl-9.js?v=V163-202612071717"></script>
-<script src="atl-10.js?v=V163-202612071717"></script>
-<script>window.APP_VERSION = { v: 'V163', built: '2026-12-07 17:17' };
-const ATL_PARTS = [['@atl/access.js', 1], ['@atl/app.js', 1], ['@atl/billing.js', 1], ['@atl/calc.js', 1], ['@atl/config.js', 1], ['@atl/electrolit.js', 1], ['@atl/elxsplit.js', 1], ['@atl/forms/archive.js', 1], ['@atl/forms/calloff.js', 1], ['@atl/forms/calloff-template.js', 1], ['@atl/forms/docx.js', 1], ['@atl/forms/elxreport.js', 1], ['@atl/forms/email.js', 1], ['@atl/forms/incident.js', 1], ['@atl/forms/kpireport.js', 1], ['@atl/forms/library.js', 2], ['@atl/forms/otifemail.js', 1], ['@atl/forms/policies.js', 1], ['@atl/forms/sopmatch.js', 1], ['@atl/forms/sops.js', 1], ['@atl/forms/writeup.js', 1], ['@atl/forms/writeup-template.js', 1], ['@atl/forms/wrreport.js', 1], ['@atl/gemba.js', 1], ['@atl/goaudits.js', 1], ['@atl/hrpdf.js', 1], ['@atl/inmode.js', 1], ['@atl/intake.js', 1], ['@atl/laborhist.js', 1], ['@atl/libdocs.js', 1], ['@atl/loadhistory.js', 1], ['@atl/locate.js', 1], ['@atl/mhe.js', 1], ['@atl/mhedocs.js', 1], ['@atl/mheinsp.js', 1], ['@atl/mheinvoice.js', 1], ['@atl/opmoves.js', 1], ['@atl/railnotify.js', 1], ['@atl/schema.js', 1], ['@atl/sites.js', 1], ['@atl/store.js', 1], ['@atl/throughput.js', 1], ['@atl/training.js', 1], ['@atl/training/docx.js', 1], ['@atl/training/program.js', 4], ['@atl/trainscan.js', 1], ['@atl/trucks.js', 1], ['@atl/ui.js', 1], ['@atl/uploads.js', 1], ['@atl/util.js', 1], ['@atl/views/archive.js', 1], ['@atl/views/command.js', 1], ['@atl/views/customers.js', 1], ['@atl/views/dashboard.js', 1], ['@atl/views/docs.js', 1], ['@atl/views/electrolit.js', 1], ['@atl/views/empids.js', 1], ['@atl/views/gembaui.js', 1], ['@atl/views/importer.js', 1], ['@atl/views/inmodeview.js', 1], ['@atl/views/labordups.js', 1], ['@atl/views/logs.js', 1], ['@atl/views/mhe.js', 1], ['@atl/views/mhechecklist.js', 1], ['@atl/views/mheforms.js', 1], ['@atl/views/mheinspui.js', 1], ['@atl/views/mhereports.js', 1], ['@atl/views/mheunit.js', 1], ['@atl/views/monthly.js', 1], ['@atl/views/photodrop.js', 1], ['@atl/views/quality.js', 1], ['@atl/views/rail.js', 1], ['@atl/views/records.js', 1], ['@atl/views/safety.js', 1], ['@atl/views/scorecards.js', 1], ['@atl/views/settings.js', 1], ['@atl/views/training.js', 1], ['@atl/views/trainscanui.js', 1], ['@atl/views/trucksection.js', 1], ['@atl/views/uploadsui.js', 1], ['@atl/views/weekly.js', 1], ['@atl/views/westrock.js', 1], ['@atl/views/writeup.js', 1], ['@atl/westrock.js', 1]];
-const ATL_BUILD = 'V163 2026-12-07 17:17', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js'];</script>
+<script src="atl-1.js?v=V170-202612081245"></script>
+<script src="atl-2.js?v=V170-202612081245"></script>
+<script src="atl-3.js?v=V170-202612081245"></script>
+<script src="atl-4.js?v=V170-202612081245"></script>
+<script src="atl-5.js?v=V170-202612081245"></script>
+<script src="atl-6.js?v=V170-202612081245"></script>
+<script src="atl-7.js?v=V170-202612081245"></script>
+<script src="atl-8.js?v=V170-202612081245"></script>
+<script src="atl-9.js?v=V170-202612081245"></script>
+<script src="atl-10.js?v=V170-202612081245"></script>
+<script>window.APP_VERSION = { v: 'V170', built: '2026-12-08 12:45' };
+const ATL_PARTS = [['@atl/access.js', 1], ['@atl/app.js', 1], ['@atl/billing.js', 1], ['@atl/calc.js', 1], ['@atl/config.js', 1], ['@atl/docdrop.js', 1], ['@atl/electrolit.js', 1], ['@atl/elxsplit.js', 1], ['@atl/forms/archive.js', 1], ['@atl/forms/calloff.js', 1], ['@atl/forms/calloff-template.js', 1], ['@atl/forms/docx.js', 1], ['@atl/forms/elxreport.js', 1], ['@atl/forms/email.js', 1], ['@atl/forms/incident.js', 1], ['@atl/forms/kpireport.js', 1], ['@atl/forms/library.js', 2], ['@atl/forms/otifemail.js', 1], ['@atl/forms/policies.js', 1], ['@atl/forms/sopmatch.js', 1], ['@atl/forms/sops.js', 1], ['@atl/forms/writeup.js', 1], ['@atl/forms/writeup-template.js', 1], ['@atl/forms/wrreport.js', 1], ['@atl/gemba.js', 1], ['@atl/goaudits.js', 1], ['@atl/hrpdf.js', 1], ['@atl/inmode.js', 1], ['@atl/intake.js', 1], ['@atl/laborhist.js', 1], ['@atl/libdocs.js', 1], ['@atl/loadhistory.js', 1], ['@atl/locate.js', 1], ['@atl/mhe.js', 1], ['@atl/mhedocs.js', 1], ['@atl/mheinsp.js', 1], ['@atl/mheinvoice.js', 1], ['@atl/opmoves.js', 1], ['@atl/railnotify.js', 1], ['@atl/schema.js', 1], ['@atl/sites.js', 1], ['@atl/store.js', 1], ['@atl/throughput.js', 1], ['@atl/training.js', 1], ['@atl/training/docx.js', 1], ['@atl/training/program.js', 4], ['@atl/trainscan.js', 1], ['@atl/trucks.js', 1], ['@atl/ui.js', 1], ['@atl/uploads.js', 1], ['@atl/util.js', 1], ['@atl/views/archive.js', 1], ['@atl/views/command.js', 1], ['@atl/views/customers.js', 1], ['@atl/views/dashboard.js', 1], ['@atl/views/docs.js', 1], ['@atl/views/electrolit.js', 1], ['@atl/views/empids.js', 1], ['@atl/views/gembaui.js', 1], ['@atl/views/importer.js', 1], ['@atl/views/inmodeview.js', 1], ['@atl/views/labordups.js', 1], ['@atl/views/logs.js', 1], ['@atl/views/mhe.js', 1], ['@atl/views/mhechecklist.js', 1], ['@atl/views/mheforms.js', 1], ['@atl/views/mheinspui.js', 1], ['@atl/views/mhereports.js', 1], ['@atl/views/mheunit.js', 1], ['@atl/views/monthly.js', 1], ['@atl/views/photodrop.js', 1], ['@atl/views/quality.js', 1], ['@atl/views/rail.js', 1], ['@atl/views/records.js', 1], ['@atl/views/safety.js', 1], ['@atl/views/scorecards.js', 1], ['@atl/views/settings.js', 1], ['@atl/views/training.js', 1], ['@atl/views/trainscanui.js', 1], ['@atl/views/trucksection.js', 1], ['@atl/views/uploadsui.js', 1], ['@atl/views/weekly.js', 1], ['@atl/views/westrock.js', 1], ['@atl/views/writeup.js', 1], ['@atl/westrock.js', 1]];
+const ATL_BUILD = 'V170 2026-12-08 12:45', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js'];</script>
 <script>
   // Loader: the atl-N.js files above put each module's source in ATL_SRC; turn them into an import map, then start.
   const parts = {};
