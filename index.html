@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Atlanta Ops V186 (built 12/9/2026 3:43 PM) - upload together with atl-1.js ... atl-10.js from the same build -->
+<!-- Atlanta Ops V191 (built 12/10/2026 4:00 PM) - upload together with atl-1.js ... atl-10.js from the same build -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -2189,6 +2189,61 @@ tr.xl-op-wk.on td { background: #fff3ef !important; font-weight: 700; }
 .mhe-eq-table td.mhe-del, .mhe-eq-table th.mhe-del-h { width: 34px; text-align: center; padding-left: 2px; padding-right: 2px; }
 .mhe-eq-table td.mhe-del .icon-btn { opacity: .45; }
 .mhe-eq-table tr:hover td.mhe-del .icon-btn, .mhe-eq-table td.mhe-del .icon-btn:focus-visible { opacity: 1; }
+
+/* ===== Piper Logistics ▸ Executive Summary (piperexec.js) ===== */
+.ex { --ex-good: #1e8e5a; --ex-warn: #b7791f; --ex-bad: #c0392b; --ex-na: #8a94a3; display: grid; gap: 22px; margin-top: 14px; color: var(--text); font-size: 14px; }
+.ex-bar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.ex-ctl { display: grid; gap: 4px; font-size: 12px; color: var(--text2); }
+.ex-ctl select { font-size: 14px; padding: 6px 8px; min-width: 150px; }
+.ex-facs div { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-facs button { font-size: 13px; padding: 5px 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; cursor: pointer; }
+.ex-facs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ex-facs button.reset { border-style: dashed; }
+.ex-sec { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px 14px; }
+.ex-sec > h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ex-sec > h2 b { background: var(--accent); color: #fff; border-radius: 4px; padding: 1px 8px; font-size: 13px; }
+.ex-sec > h2 small { font-size: 12.5px; font-weight: 400; color: var(--text2); }
+.ex-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 14px; }
+.ex-strip > div { padding: 10px 14px; border-left: 1px solid var(--border); display: grid; gap: 2px; }
+.ex-strip > div:first-child { border-left: none; }
+.ex-strip span { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: .4px; }
+.ex-strip b { font-size: 18px; } .ex-strip b.bad { color: var(--ex-bad); }
+.ex-strip small { font-size: 12px; color: var(--text2); }
+.ex-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ex-card { border: 1px solid var(--border); border-top: 4px solid var(--ex-na); border-radius: 6px; padding: 10px 14px 12px; display: grid; gap: 4px; align-content: start; background: var(--surface); }
+.ex-card.good { border-top-color: var(--ex-good); } .ex-card.warn { border-top-color: var(--ex-warn); } .ex-card.bad { border-top-color: var(--ex-bad); }
+.ex-card-h { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; }
+.ex-card h3 { margin: 0; font-size: 15px; }
+.ex-big { font-size: 30px; font-weight: 700; line-height: 1.15; } .ex-big small { font-size: 14px; font-weight: 500; color: var(--text2); } .ex-big em { font-size: 18px; color: var(--ex-na); font-weight: 500; }
+.ex-line { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; } .ex-line.sub { color: var(--text2); }
+.ex-prev { font-size: 12.5px; color: var(--text2); border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px; }
+.ex-sub { font-size: 12px; color: var(--text2); } .ex-sub i, .ex-m i { font-style: normal; } .ex-sub i.up { color: var(--ex-good); } .ex-sub i.dn { color: var(--ex-bad); }
+.ex-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ex-na); margin-right: 6px; vertical-align: baseline; }
+.ex-dot.good { background: var(--ex-good); } .ex-dot.warn { background: var(--ex-warn); } .ex-dot.bad { background: var(--ex-bad); }
+.ex .good { color: var(--ex-good); } .ex .bad { color: var(--ex-bad); } .ex .flat { color: var(--text2); }
+.ex-tip { cursor: help; color: var(--text2); margin-left: 4px; font-size: 12px; }
+.ex-wrap { overflow-x: auto; }
+.ex-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ex-tbl th { text-align: left; font-size: 12px; color: var(--text2); font-weight: 600; padding: 6px 8px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+.ex-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ex-tbl .r, .ex-tbl th.r { text-align: right; } .ex-tbl .lbl { text-align: left; } .ex-tbl small { color: var(--text2); }
+.ex-cat { font-size: 11px; color: var(--text2); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; margin-right: 4px; }
+.ex-chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; color: #fff; background: var(--ex-na); } .ex-chip.good { background: var(--ex-good); } .ex-chip.warn { background: var(--ex-warn); } .ex-chip.bad { background: var(--ex-bad); }
+.ex-matrix th button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 0; font-weight: 600; } .ex-matrix th button.on { color: var(--accent); text-decoration: underline; }
+.ex-m { min-width: 108px; position: relative; border-left: 3px solid transparent; }
+.ex-m.good { background: rgba(30,142,90,.08); border-left-color: var(--ex-good); } .ex-m.warn { background: rgba(183,121,31,.10); border-left-color: var(--ex-warn); } .ex-m.bad { background: rgba(192,57,43,.09); border-left-color: var(--ex-bad); } .ex-m.na { color: var(--text2); }
+.ex-m .mv { display: block; font-weight: 700; font-size: 14.5px; } .ex-m small { display: block; font-size: 11.5px; line-height: 1.3; }
+.ex-m em { font-style: normal; font-size: 10.5px; font-weight: 700; display: inline-block; margin-top: 2px; } .ex-m em.top { color: var(--ex-good); } .ex-m em.low { color: var(--ex-bad); }
+.ex-matrix td.lbl a, .ex-tbl a { color: var(--accent); font-weight: 600; text-decoration: none; } .ex-matrix td.lbl a:hover, .ex-tbl a:hover { text-decoration: underline; }
+.ex-trends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.ex-trend { border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px 6px; }
+.ex-trend-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; font-size: 14px; } .ex-trend-h small { font-size: 12px; }
+.ex-two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; margin-top: 18px; } .ex-two h3 { font-size: 14.5px; margin: 0 0 8px; } .ex-two h3 small { font-weight: 400; color: var(--text2); }
+.ex-gaps { margin: 0; padding-left: 18px; font-size: 13px; display: grid; gap: 5px; color: var(--text2); }
+.ex-note { font-size: 12px; color: var(--text2); margin: 8px 0 0; }
+.ex-empty { padding: 14px 16px; border: 1px dashed var(--border); border-radius: 8px; color: var(--text2); }
+@media (max-width: 1100px) { .ex-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ex-trends, .ex-two { grid-template-columns: 1fr; } .ex-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ex-cards, .ex-strip { grid-template-columns: 1fr; } }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 </head>
@@ -2198,19 +2253,19 @@ tr.xl-op-wk.on td { background: #fff3ef !important; font-weight: 700; }
 
 <script>{ const d = document.createElement('div'); d.className = 'brand-logo'; document.body.append(d);
   const u = (getComputedStyle(d).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1]; d.remove(); if (u) document.getElementById('atl-icon').href = u; }</script>
-<script src="atl-1.js?v=V186-202612091543"></script>
-<script src="atl-2.js?v=V186-202612091543"></script>
-<script src="atl-3.js?v=V186-202612091543"></script>
-<script src="atl-4.js?v=V186-202612091543"></script>
-<script src="atl-5.js?v=V186-202612091543"></script>
-<script src="atl-6.js?v=V186-202612091543"></script>
-<script src="atl-7.js?v=V186-202612091543"></script>
-<script src="atl-8.js?v=V186-202612091543"></script>
-<script src="atl-9.js?v=V186-202612091543"></script>
-<script src="atl-10.js?v=V186-202612091543"></script>
-<script>window.APP_VERSION = { v: 'V186', built: '2026-12-09 15:43' };
-const ATL_PARTS = [['@atl/access.js', 1], ['@atl/app.js', 1], ['@atl/billing.js', 1], ['@atl/calc.js', 1], ['@atl/config.js', 1], ['@atl/docdrop.js', 1], ['@atl/electrolit.js', 1], ['@atl/elxsplit.js', 1], ['@atl/forms/archive.js', 1], ['@atl/forms/calloff.js', 1], ['@atl/forms/calloff-template.js', 1], ['@atl/forms/docx.js', 1], ['@atl/forms/elxreport.js', 1], ['@atl/forms/email.js', 1], ['@atl/forms/incident.js', 1], ['@atl/forms/kpireport.js', 1], ['@atl/forms/library.js', 2], ['@atl/forms/otifemail.js', 1], ['@atl/forms/policies.js', 1], ['@atl/forms/sopmatch.js', 1], ['@atl/forms/sops.js', 1], ['@atl/forms/writeup.js', 1], ['@atl/forms/writeup-template.js', 1], ['@atl/forms/wrreport.js', 1], ['@atl/gemba.js', 1], ['@atl/goaudits.js', 1], ['@atl/hrpdf.js', 1], ['@atl/inmode.js', 1], ['@atl/intake.js', 1], ['@atl/laborhist.js', 1], ['@atl/libdocs.js', 1], ['@atl/loadhistory.js', 1], ['@atl/locate.js', 1], ['@atl/mhe.js', 1], ['@atl/mhedocs.js', 1], ['@atl/mheinsp.js', 1], ['@atl/mheinvoice.js', 1], ['@atl/opmoves.js', 1], ['@atl/railnotify.js', 1], ['@atl/schema.js', 1], ['@atl/sites.js', 1], ['@atl/store.js', 1], ['@atl/throughput.js', 1], ['@atl/training.js', 1], ['@atl/training/docx.js', 1], ['@atl/training/program.js', 4], ['@atl/trainscan.js', 1], ['@atl/trucks.js', 1], ['@atl/ui.js', 1], ['@atl/uploads.js', 1], ['@atl/util.js', 1], ['@atl/views/archive.js', 1], ['@atl/views/command.js', 1], ['@atl/views/customers.js', 1], ['@atl/views/dashboard.js', 1], ['@atl/views/docs.js', 1], ['@atl/views/electrolit.js', 1], ['@atl/views/empids.js', 1], ['@atl/views/gembaui.js', 1], ['@atl/views/importer.js', 1], ['@atl/views/inmodeview.js', 1], ['@atl/views/labordups.js', 1], ['@atl/views/logs.js', 1], ['@atl/views/mhe.js', 1], ['@atl/views/mhechecklist.js', 1], ['@atl/views/mheforms.js', 1], ['@atl/views/mheinspui.js', 1], ['@atl/views/mhereports.js', 1], ['@atl/views/mheunit.js', 1], ['@atl/views/monthly.js', 1], ['@atl/views/photodrop.js', 1], ['@atl/views/quality.js', 1], ['@atl/views/rail.js', 1], ['@atl/views/records.js', 1], ['@atl/views/safety.js', 1], ['@atl/views/scorecards.js', 1], ['@atl/views/settings.js', 1], ['@atl/views/training.js', 1], ['@atl/views/trainscanui.js', 1], ['@atl/views/trucksection.js', 1], ['@atl/views/uploadsui.js', 1], ['@atl/views/weekly.js', 1], ['@atl/views/westrock.js', 1], ['@atl/views/writeup.js', 1], ['@atl/westrock.js', 1]];
-const ATL_BUILD = 'V186 2026-12-09 15:43', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js'];</script>
+<script src="atl-1.js?v=V191-202612101600"></script>
+<script src="atl-2.js?v=V191-202612101600"></script>
+<script src="atl-3.js?v=V191-202612101600"></script>
+<script src="atl-4.js?v=V191-202612101600"></script>
+<script src="atl-5.js?v=V191-202612101600"></script>
+<script src="atl-6.js?v=V191-202612101600"></script>
+<script src="atl-7.js?v=V191-202612101600"></script>
+<script src="atl-8.js?v=V191-202612101600"></script>
+<script src="atl-9.js?v=V191-202612101600"></script>
+<script src="atl-10.js?v=V191-202612101600"></script>
+<script>window.APP_VERSION = { v: 'V191', built: '2026-12-10 16:00' };
+const ATL_PARTS = [['@atl/access.js', 1], ['@atl/app.js', 1], ['@atl/billing.js', 1], ['@atl/calc.js', 1], ['@atl/config.js', 1], ['@atl/docdrop.js', 1], ['@atl/electrolit.js', 1], ['@atl/elxsplit.js', 1], ['@atl/forms/archive.js', 1], ['@atl/forms/calloff.js', 1], ['@atl/forms/calloff-template.js', 1], ['@atl/forms/docx.js', 1], ['@atl/forms/elxreport.js', 1], ['@atl/forms/email.js', 1], ['@atl/forms/incident.js', 1], ['@atl/forms/kpireport.js', 1], ['@atl/forms/library.js', 2], ['@atl/forms/otifemail.js', 1], ['@atl/forms/policies.js', 1], ['@atl/forms/sopmatch.js', 1], ['@atl/forms/sops.js', 1], ['@atl/forms/writeup.js', 1], ['@atl/forms/writeup-template.js', 1], ['@atl/forms/wrreport.js', 1], ['@atl/gemba.js', 1], ['@atl/goaudits.js', 1], ['@atl/hrpdf.js', 1], ['@atl/inmode.js', 1], ['@atl/intake.js', 1], ['@atl/laborhist.js', 1], ['@atl/libdocs.js', 1], ['@atl/loadhistory.js', 1], ['@atl/locate.js', 1], ['@atl/mhe.js', 1], ['@atl/mhedocs.js', 1], ['@atl/mheinsp.js', 1], ['@atl/mheinvoice.js', 1], ['@atl/opmoves.js', 1], ['@atl/railnotify.js', 1], ['@atl/schema.js', 1], ['@atl/sites.js', 1], ['@atl/store.js', 1], ['@atl/throughput.js', 1], ['@atl/training.js', 1], ['@atl/training/docx.js', 1], ['@atl/training/program.js', 4], ['@atl/trainscan.js', 1], ['@atl/trucks.js', 1], ['@atl/ui.js', 1], ['@atl/uploads.js', 1], ['@atl/util.js', 1], ['@atl/views/archive.js', 1], ['@atl/views/command.js', 1], ['@atl/views/customers.js', 1], ['@atl/views/dashboard.js', 1], ['@atl/views/docs.js', 1], ['@atl/views/electrolit.js', 1], ['@atl/views/empids.js', 1], ['@atl/views/gembaui.js', 1], ['@atl/views/importer.js', 1], ['@atl/views/inmodeview.js', 1], ['@atl/views/labordups.js', 1], ['@atl/views/logs.js', 1], ['@atl/views/mhe.js', 1], ['@atl/views/mhechecklist.js', 1], ['@atl/views/mheforms.js', 1], ['@atl/views/mheinspui.js', 1], ['@atl/views/mhereports.js', 1], ['@atl/views/mheunit.js', 1], ['@atl/views/monthly.js', 1], ['@atl/views/photodrop.js', 1], ['@atl/views/piperexec.js', 1], ['@atl/views/quality.js', 1], ['@atl/views/rail.js', 1], ['@atl/views/records.js', 1], ['@atl/views/safety.js', 1], ['@atl/views/scorecards.js', 1], ['@atl/views/settings.js', 1], ['@atl/views/training.js', 1], ['@atl/views/trainscanui.js', 1], ['@atl/views/trucksection.js', 1], ['@atl/views/uploadsui.js', 1], ['@atl/views/weekly.js', 1], ['@atl/views/westrock.js', 1], ['@atl/views/writeup.js', 1], ['@atl/westrock.js', 1]];
+const ATL_BUILD = 'V191 2026-12-10 16:00', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js'];</script>
 <script>
   // Loader: the atl-N.js files above put each module's source in ATL_SRC; turn them into an import map, then start.
   const parts = {};
