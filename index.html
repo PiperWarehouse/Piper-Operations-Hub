@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Atlanta Ops V191 (built 12/10/2026 4:00 PM) - upload together with atl-1.js ... atl-10.js from the same build -->
+<!-- Atlanta Ops V195 (built 12/11/2026 11:34 AM) - upload together with atl-1.js ... atl-11.js from the same build -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -2244,6 +2244,131 @@ tr.xl-op-wk.on td { background: #fff3ef !important; font-weight: 700; }
 .ex-empty { padding: 14px 16px; border: 1px dashed var(--border); border-radius: 8px; color: var(--text2); }
 @media (max-width: 1100px) { .ex-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ex-trends, .ex-two { grid-template-columns: 1fr; } .ex-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ex-cards, .ex-strip { grid-template-columns: 1fr; } }
+
+/* ---------- SQF Audit Center (sq-) ---------- */
+.sq .grow, .sq-modal .grow { flex: 1; }
+.sq-tabs { flex-wrap: wrap; }
+.sq-tabs .tab { padding: 9px 12px; }
+.sq > .card, .sq > .sq-two, .sq > .kpis, .sq > details.card { margin-bottom: 16px; }
+.sq-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.sq-two > * { margin: 0; min-width: 0; }
+a.sq-kpi { display: block; color: inherit; text-decoration: none; border-radius: 12px; }
+a.sq-kpi > .kpi { height: 100%; }
+a.sq-kpi:hover > .kpi { box-shadow: 0 4px 16px rgba(10,20,40,.14); transform: translateY(-1px); }
+.sq-note { margin: -6px 0 16px; }
+.sq-setup { border-left: 4px solid var(--info); }
+.sq-setup ol { margin: 0; padding-left: 20px; line-height: 1.9; }
+.sq-bar, .sq-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.sq-bar input[type=search] { flex: 1 1 180px; max-width: 320px; }
+.sq-bar select { width: auto; max-width: 280px; }
+.sq-bar input[type=date], .sq-check input[type=date] { width: auto; }
+.sq-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+.sq-check input[type=checkbox] { width: auto; margin: 0; }
+.sq-check select { width: auto; }
+.sq-check.wide { grid-column: 1 / -1; }
+.sq-name { text-align: left; white-space: normal; padding: 0; }
+.sq-list { list-style: none; margin: 0; padding: 0; }
+.sq-list li { padding: 7px 0; border-bottom: 1px solid var(--border); }
+.sq-list li:last-child { border-bottom: 0; }
+li.sq-ev { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sq-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--info-bg); color: var(--accent); border: 0; border-radius: 10px; padding: 2px 8px; margin: 1px 3px 1px 0; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.sq-chip button { border: 0; background: none; color: inherit; cursor: pointer; padding: 0; font-size: 13px; }
+button.sq-chip.add { cursor: pointer; background: var(--surface2); border: 1px dashed var(--border); white-space: normal; text-align: left; }
+.sq-flag { border-radius: 8px; padding: 9px 12px; margin: 0 0 12px; font-size: 13px; border-left: 4px solid; }
+.sq-flag ul { margin: 4px 0 0; padding-left: 18px; }
+.sq-flag.warn { background: var(--warn-bg); border-color: var(--warn); }
+.sq-flag.bad { background: var(--bad-bg); border-color: var(--bad); }
+.sq-flag.good { background: var(--good-bg); border-color: var(--good); }
+.sq-flag.info { background: var(--info-bg); border-color: var(--info); }
+.sq-meter { display: inline-block; width: 90px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.sq-meter i { display: block; height: 100%; background: var(--good); }
+.sq-scroll { max-height: 52vh; overflow: auto; }
+.sq-path { font-size: 12px; word-break: break-word; }
+.sq-h { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--text2); margin: 18px 0 8px; }
+.sq-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 4px; }
+
+/* matrix */
+.sq-matrix td { vertical-align: top; text-align: left !important; }
+.sq-matrix .sq-sec-row th { background: var(--accent); color: #fff; text-align: left; position: static; }
+.sq-matrix .sq-sub-row th { background: var(--surface2); color: var(--text); text-align: left; position: static; text-transform: none; }
+.sq-req { min-width: 220px; }
+.sq-notes { max-width: 260px; }
+.sq-status { border: 0; background: none; padding: 0; cursor: pointer; }
+
+/* auditor view */
+.sq-search > summary { cursor: pointer; }
+.sq-search[open] > summary { margin-bottom: 12px; }
+.sq-auditor { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+.sq-clauses { position: sticky; top: calc(var(--tabbar-h, 60px) + 12px); padding: 14px; margin: 0; }
+.sq-clauses .sq-bar input[type=search], .sq-clauses .sq-bar select { flex: 1 1 100%; max-width: none; }
+.sq-clist { max-height: calc(100vh - 250px); overflow-y: auto; position: relative; }
+.sq-cgroup { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--text2); padding: 10px 4px 4px; }
+.sq-citem { display: flex; gap: 8px; align-items: flex-start; padding: 6px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 13px; }
+.sq-citem:hover { background: var(--surface2); text-decoration: none; }
+.sq-citem.on { background: var(--info-bg); box-shadow: inset 3px 0 0 var(--accent); }
+.sq-citem span { flex: 1; }
+.sq-citem em, .sq-block h3 em { font-style: normal; font-size: 11px; font-weight: 800; background: var(--surface2); border-radius: 8px; padding: 1px 7px; color: var(--text2); }
+.sq-dot { width: 9px; height: 9px; border-radius: 50%; background: #b8c0d0; margin-top: 5px; flex: none; }
+.sq-dot.good { background: var(--good); } .sq-dot.warn { background: var(--warn); } .sq-dot.bad { background: var(--bad); }
+.sq-detail { margin: 0; min-width: 0; scroll-margin-top: calc(var(--tabbar-h, 60px) + 8px); }
+.sq-chead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.sq-chead h2 { margin: 4px 0 6px; font-size: 19px; text-transform: none; letter-spacing: 0; }
+.sq-decisions > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--surface2); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }
+.sq-decisions p { flex-basis: 100%; margin: 0; }
+.sq-block { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.sq-block h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 6px; }
+.sq-block h3 > span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; flex: none; }
+.sq-block summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.sq-code { background: var(--surface2); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 8px 8px 0; white-space: pre-wrap; line-height: 1.55; }
+
+/* upload */
+.sq-drop { border: 2px dashed var(--border); border-radius: 12px; padding: 30px 20px; text-align: center; cursor: pointer; margin-bottom: 12px; background: var(--surface2); }
+.sq-drop b { display: block; font-size: 16px; margin-bottom: 4px; }
+.sq-drop span { color: var(--text2); font-size: 13px; }
+.sq-drop:hover, .sq-drop:focus-visible, .sq-drop.over { border-color: var(--accent); background: var(--info-bg); }
+.sq-up { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; min-width: 0; }
+.sq-pick { margin: 10px 0; grid-column: 1 / -1; }
+.sq-pick summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.sq-sugg { margin: 6px 0; font-size: 12px; color: var(--text2); }
+.sq-plist { max-height: 240px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; margin-top: 6px; }
+.sq-plist label { display: flex; gap: 7px; align-items: flex-start; font-size: 13px; padding: 3px 0; }
+.sq-plist input { width: auto; margin-top: 2px; }
+.sq-pgroup > b { display: block; font-size: 12px; margin-top: 8px; }
+.sq-findings { margin: 10px 0; }
+.sq-finding { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.sq-finding input:not([type=checkbox]) { width: auto; flex: 0 1 170px; }
+.sq-finding input.grow { flex: 1 1 220px; }
+.sq-foot { gap: 12px; align-items: center; }
+.sq-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.sq-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 12px; font-size: 13px; }
+.sq-dl dt { color: var(--text2); font-weight: 700; }
+.sq-dl dd { margin: 0; word-break: break-word; }
+.sq-sec { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px; }
+.sq-sec textarea { width: 100%; margin-bottom: 8px; }
+.sq-modal summary { cursor: pointer; }
+
+/* calendar and timeline */
+.sq-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.sq-dow { font-size: 11px; font-weight: 800; color: var(--text2); text-transform: uppercase; text-align: center; }
+.sq-day { min-height: 84px; border: 1px solid var(--border); border-radius: 8px; padding: 4px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sq-day > b { font-size: 12px; color: var(--text2); }
+.sq-day.today { border: 2px solid var(--accent); }
+.sq-day.blank { border: 0; }
+.sq-ev-chip { display: block; border: 0; border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; text-decoration: none; background: var(--info-bg); color: var(--info); }
+.sq-ev-chip.good { background: var(--good-bg); color: var(--good); } .sq-ev-chip.warn { background: var(--warn-bg); color: var(--warn); } .sq-ev-chip.bad { background: var(--bad-bg); color: var(--bad); }
+.sq-timeline { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--border); }
+.sq-timeline li { position: relative; padding: 5px 0; }
+.sq-timeline li::before { content: ''; position: absolute; left: -22px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+@media (max-width: 900px) {
+  .sq-two, .sq-auditor { grid-template-columns: minmax(0, 1fr); }
+  .sq-clauses { position: static; }
+  .sq-clist { max-height: 300px; }
+  .sq-day { min-height: 0; }
+  .sq-cal { grid-template-columns: minmax(0, 1fr); }
+  .sq-dow, .sq-day.blank, .sq-day.none { display: none; }
+}
+@media print { .sq-tabs, .sq .sq-btns, .sq .sq-bar { display: none !important; } }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 </head>
@@ -2253,19 +2378,20 @@ tr.xl-op-wk.on td { background: #fff3ef !important; font-weight: 700; }
 
 <script>{ const d = document.createElement('div'); d.className = 'brand-logo'; document.body.append(d);
   const u = (getComputedStyle(d).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1]; d.remove(); if (u) document.getElementById('atl-icon').href = u; }</script>
-<script src="atl-1.js?v=V191-202612101600"></script>
-<script src="atl-2.js?v=V191-202612101600"></script>
-<script src="atl-3.js?v=V191-202612101600"></script>
-<script src="atl-4.js?v=V191-202612101600"></script>
-<script src="atl-5.js?v=V191-202612101600"></script>
-<script src="atl-6.js?v=V191-202612101600"></script>
-<script src="atl-7.js?v=V191-202612101600"></script>
-<script src="atl-8.js?v=V191-202612101600"></script>
-<script src="atl-9.js?v=V191-202612101600"></script>
-<script src="atl-10.js?v=V191-202612101600"></script>
-<script>window.APP_VERSION = { v: 'V191', built: '2026-12-10 16:00' };
-const ATL_PARTS = [['@atl/access.js', 1], ['@atl/app.js', 1], ['@atl/billing.js', 1], ['@atl/calc.js', 1], ['@atl/config.js', 1], ['@atl/docdrop.js', 1], ['@atl/electrolit.js', 1], ['@atl/elxsplit.js', 1], ['@atl/forms/archive.js', 1], ['@atl/forms/calloff.js', 1], ['@atl/forms/calloff-template.js', 1], ['@atl/forms/docx.js', 1], ['@atl/forms/elxreport.js', 1], ['@atl/forms/email.js', 1], ['@atl/forms/incident.js', 1], ['@atl/forms/kpireport.js', 1], ['@atl/forms/library.js', 2], ['@atl/forms/otifemail.js', 1], ['@atl/forms/policies.js', 1], ['@atl/forms/sopmatch.js', 1], ['@atl/forms/sops.js', 1], ['@atl/forms/writeup.js', 1], ['@atl/forms/writeup-template.js', 1], ['@atl/forms/wrreport.js', 1], ['@atl/gemba.js', 1], ['@atl/goaudits.js', 1], ['@atl/hrpdf.js', 1], ['@atl/inmode.js', 1], ['@atl/intake.js', 1], ['@atl/laborhist.js', 1], ['@atl/libdocs.js', 1], ['@atl/loadhistory.js', 1], ['@atl/locate.js', 1], ['@atl/mhe.js', 1], ['@atl/mhedocs.js', 1], ['@atl/mheinsp.js', 1], ['@atl/mheinvoice.js', 1], ['@atl/opmoves.js', 1], ['@atl/railnotify.js', 1], ['@atl/schema.js', 1], ['@atl/sites.js', 1], ['@atl/store.js', 1], ['@atl/throughput.js', 1], ['@atl/training.js', 1], ['@atl/training/docx.js', 1], ['@atl/training/program.js', 4], ['@atl/trainscan.js', 1], ['@atl/trucks.js', 1], ['@atl/ui.js', 1], ['@atl/uploads.js', 1], ['@atl/util.js', 1], ['@atl/views/archive.js', 1], ['@atl/views/command.js', 1], ['@atl/views/customers.js', 1], ['@atl/views/dashboard.js', 1], ['@atl/views/docs.js', 1], ['@atl/views/electrolit.js', 1], ['@atl/views/empids.js', 1], ['@atl/views/gembaui.js', 1], ['@atl/views/importer.js', 1], ['@atl/views/inmodeview.js', 1], ['@atl/views/labordups.js', 1], ['@atl/views/logs.js', 1], ['@atl/views/mhe.js', 1], ['@atl/views/mhechecklist.js', 1], ['@atl/views/mheforms.js', 1], ['@atl/views/mheinspui.js', 1], ['@atl/views/mhereports.js', 1], ['@atl/views/mheunit.js', 1], ['@atl/views/monthly.js', 1], ['@atl/views/photodrop.js', 1], ['@atl/views/piperexec.js', 1], ['@atl/views/quality.js', 1], ['@atl/views/rail.js', 1], ['@atl/views/records.js', 1], ['@atl/views/safety.js', 1], ['@atl/views/scorecards.js', 1], ['@atl/views/settings.js', 1], ['@atl/views/training.js', 1], ['@atl/views/trainscanui.js', 1], ['@atl/views/trucksection.js', 1], ['@atl/views/uploadsui.js', 1], ['@atl/views/weekly.js', 1], ['@atl/views/westrock.js', 1], ['@atl/views/writeup.js', 1], ['@atl/westrock.js', 1]];
-const ATL_BUILD = 'V191 2026-12-10 16:00', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js'];</script>
+<script src="atl-1.js?v=V195-202612111134"></script>
+<script src="atl-2.js?v=V195-202612111134"></script>
+<script src="atl-3.js?v=V195-202612111134"></script>
+<script src="atl-4.js?v=V195-202612111134"></script>
+<script src="atl-5.js?v=V195-202612111134"></script>
+<script src="atl-6.js?v=V195-202612111134"></script>
+<script src="atl-7.js?v=V195-202612111134"></script>
+<script src="atl-8.js?v=V195-202612111134"></script>
+<script src="atl-9.js?v=V195-202612111134"></script>
+<script src="atl-10.js?v=V195-202612111134"></script>
+<script src="atl-11.js?v=V195-202612111134"></script>
+<script>window.APP_VERSION = { v: 'V195', built: '2026-12-11 11:34' };
+const ATL_PARTS = [['@atl/access.js', 1], ['@atl/app.js', 1], ['@atl/billing.js', 1], ['@atl/calc.js', 1], ['@atl/config.js', 1], ['@atl/docdrop.js', 1], ['@atl/electrolit.js', 1], ['@atl/elxsplit.js', 1], ['@atl/forms/archive.js', 1], ['@atl/forms/calloff.js', 1], ['@atl/forms/calloff-template.js', 1], ['@atl/forms/docx.js', 1], ['@atl/forms/elxreport.js', 1], ['@atl/forms/email.js', 1], ['@atl/forms/incident.js', 1], ['@atl/forms/kpireport.js', 1], ['@atl/forms/library.js', 2], ['@atl/forms/otifemail.js', 1], ['@atl/forms/policies.js', 1], ['@atl/forms/sopmatch.js', 1], ['@atl/forms/sops.js', 1], ['@atl/forms/writeup.js', 1], ['@atl/forms/writeup-template.js', 1], ['@atl/forms/wrreport.js', 1], ['@atl/gemba.js', 1], ['@atl/goaudits.js', 1], ['@atl/hrpdf.js', 1], ['@atl/inmode.js', 1], ['@atl/intake.js', 1], ['@atl/laborhist.js', 1], ['@atl/libdocs.js', 1], ['@atl/loadhistory.js', 1], ['@atl/locate.js', 1], ['@atl/mhe.js', 1], ['@atl/mhedocs.js', 1], ['@atl/mheinsp.js', 1], ['@atl/mheinvoice.js', 1], ['@atl/opmoves.js', 1], ['@atl/railnotify.js', 1], ['@atl/schema.js', 1], ['@atl/sites.js', 1], ['@atl/sqf/code.js', 1], ['@atl/sqf/export.js', 1], ['@atl/sqf/intel.js', 1], ['@atl/sqf/model.js', 1], ['@atl/store.js', 1], ['@atl/throughput.js', 1], ['@atl/training.js', 1], ['@atl/training/docx.js', 1], ['@atl/training/program.js', 4], ['@atl/trainscan.js', 1], ['@atl/trucks.js', 1], ['@atl/ui.js', 1], ['@atl/uploads.js', 1], ['@atl/util.js', 1], ['@atl/views/archive.js', 1], ['@atl/views/command.js', 1], ['@atl/views/customers.js', 1], ['@atl/views/dashboard.js', 1], ['@atl/views/docs.js', 1], ['@atl/views/electrolit.js', 1], ['@atl/views/empids.js', 1], ['@atl/views/gembaui.js', 1], ['@atl/views/importer.js', 1], ['@atl/views/inmodeview.js', 1], ['@atl/views/labordups.js', 1], ['@atl/views/logs.js', 1], ['@atl/views/mhe.js', 1], ['@atl/views/mhechecklist.js', 1], ['@atl/views/mheforms.js', 1], ['@atl/views/mheinspui.js', 1], ['@atl/views/mhereports.js', 1], ['@atl/views/mheunit.js', 1], ['@atl/views/monthly.js', 1], ['@atl/views/photodrop.js', 1], ['@atl/views/piperexec.js', 1], ['@atl/views/quality.js', 1], ['@atl/views/rail.js', 1], ['@atl/views/records.js', 1], ['@atl/views/safety.js', 1], ['@atl/views/scorecards.js', 1], ['@atl/views/settings.js', 1], ['@atl/views/sqf.js', 1], ['@atl/views/sqfforms.js', 1], ['@atl/views/training.js', 1], ['@atl/views/trainscanui.js', 1], ['@atl/views/trucksection.js', 1], ['@atl/views/uploadsui.js', 1], ['@atl/views/weekly.js', 1], ['@atl/views/westrock.js', 1], ['@atl/views/writeup.js', 1], ['@atl/westrock.js', 1]];
+const ATL_BUILD = 'V195 2026-12-11 11:34', ATL_FILES = ['atl-1.js', 'atl-2.js', 'atl-3.js', 'atl-4.js', 'atl-5.js', 'atl-6.js', 'atl-7.js', 'atl-8.js', 'atl-9.js', 'atl-10.js', 'atl-11.js'];</script>
 <script>
   // Loader: the atl-N.js files above put each module's source in ATL_SRC; turn them into an import map, then start.
   const parts = {};
